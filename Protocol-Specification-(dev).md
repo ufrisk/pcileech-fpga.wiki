@@ -79,7 +79,8 @@ Receiving data, from the FPGA, is done in 256-bit words (8 DWORD chunks), in whi
 In addition to the standard 256-bit words dummy "keepalive" data may also be transmitted from the FPGA in single DWORDS. Dummy data is always transmitted at the beginning of a transmission and may never break up the standard 256-bit words received.
 
 Example:
-`SS SS SS SE DD DD DD DD  DD DD DD DD  DD DD DD DD  DD DD DD DD  DD DD DD DD  DD DD DD DD  DD DD DD DD` where: \
+`SS SS SS ES DD DD DD DD  DD DD DD DD  DD DD DD DD  DD DD DD DD  DD DD DD DD  DD DD DD DD  DD DD DD DD` where: \
 `DD DD DD DD` = DATA DWORD. \
 `E` = Filler (0xE). \
-`S` = 4-bit status corresponding to each data DWORD. Contains the TYPE of the data received. Examples: 0 = TLP, 4 = TLP LAST, 2 = LOOPBACK DATA, F = INVALID DATA.
+`S` = 4-bit status corresponding to each data DWORD. Contains the TYPE of the data received. Examples: 0 = TLP, 4 = TLP LAST, 2 = LOOPBACK DATA, F = INVALID DATA. \
+Please note that `SS SS SS ES` will load into a DWORD as `0xESSSSSSS` due to endianess.
